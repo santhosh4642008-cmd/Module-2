@@ -8,8 +8,6 @@ This project demonstrates a simple Python program to generate **Pascal’s Trian
 
 To write a Python program that generates **Pascal's Triangle** using numbers. The number of rows is accepted from the user.
 
----
-
 ## 🧠 Algorithm
 
 1. Start the program.
@@ -17,19 +15,32 @@ To write a Python program that generates **Pascal's Triangle** using numbers. Th
 3. Loop from 0 to the number of rows.
 4. For each row:
    - Print appropriate spaces to shape the triangle.
-   - Compute values using the formula:  
-     \[
-     C(n, k) = \frac{n!}{k!(n-k)!}
-     \]
+   - Compute values using the formula:
+     C(n, k) = n! / (k!(n-k)!)
 5. Print all rows of Pascal’s Triangle.
 6. End the program.
 
----
-
 ## 🧪 Program
-Add Code Here
+
+```python
+from math import factorial
+
+n = int(input("Enter the number of rows: "))
+
+for i in range(n):
+    for j in range(n - i - 1):
+        print(" ", end="")
+
+    for j in range(i + 1):
+        value = factorial(i) // (factorial(j) * factorial(i - j))
+        print(value, end=" ")
+
+    print()
+```
 
 ## Sample Output
 
-## Result
-
+```text
+Enter the number of rows: 5
+    1
+  
